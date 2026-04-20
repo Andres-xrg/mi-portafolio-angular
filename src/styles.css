@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midu-dark: #050505;
+}
+
+/* 1. CONFIGURACIÓN GLOBAL */
+:root {
+  color-scheme: dark;
+  /* Variables Modo Oscuro (Default) */
+  --bg-color: #050505;
+  --text-color: #ffffff;
+  --text-muted: #a1a1aa;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --accent-color: #60a5fa;
+}
+
+/* 2. CONFIGURACIÓN MODO VAINILLA */
+.light-mode {
+  color-scheme: light;
+  /* El crema suave que no cansa la vista */
+  --bg-color: #f3efdf; 
+  --text-color: #2c2c2c;
+  --text-muted: #4b5563;
+  --card-bg: rgba(0, 0, 0, 0.03);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --accent-color: #2563eb;
+}
+
+/* 4. SOBREESCRITURAS PARA MODO CLARO (Solución al "brillo") */
+.light-mode h1, 
+.light-mode h2, 
+.light-mode h3, 
+.light-mode h4 {
+  color: #1a1a1a !important;
+}
+
+.light-mode p, 
+.light-mode li {
+  color: #333333 !important;
+}
+
+/* Ajuste de tarjetas y navegación */
+.light-mode .bg-black\/20, 
+.light-mode .bg-white\/5,
+.light-mode .bg-white\/10 {
+  background-color: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+}
+
+/* Ajuste específico para los links del Nav */
+.light-mode nav a:not(:hover) {
+  color: #444444 !important;
+}
+
+/* Botón de enviar correo (Invierte colores para resaltar) */
+.light-mode .bg-white {
+  background-color: #2c2c2c !important;
+  color: #f3efdf !important;
+}
+
+/* Ajuste de badges de Skills en modo claro */
+.light-mode .border-white\/10 {
+  border-color: var(--card-border) !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Tip extra: para que el menú no tape el título de la sección */
+section {
+  scroll-margin-top: 90px;
+}
