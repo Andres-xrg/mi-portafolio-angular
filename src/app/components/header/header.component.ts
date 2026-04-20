@@ -20,14 +20,15 @@ export class HeaderComponent {
   }
 
   toggleTheme() {
-    this.isLightMode = !this.isLightMode;
-    
-    if (this.isLightMode) {
-      document.body.classList.add('light-mode');
-      localStorage.setItem('theme', 'light');
-    } else {
-      document.body.classList.remove('light-mode');
-      localStorage.setItem('theme', 'dark');
-    }
+  this.isLightMode = !this.isLightMode;
+  const root = document.documentElement; // Usamos el documentElement (html)
+  
+  if (this.isLightMode) {
+    root.classList.add('light-mode');
+    localStorage.setItem('theme', 'light');
+  } else {
+    root.classList.remove('light-mode');
+    localStorage.setItem('theme', 'dark');
   }
+}
 }
